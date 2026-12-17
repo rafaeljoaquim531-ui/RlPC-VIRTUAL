@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual PC Online</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial;color:white;
+ background:linear-gradient(135deg,#07152d,#153d70);
+ height:100vh;overflow:hidden
+}
+#desktop{height:100vh;padding:25px}
+.icon{
+ width:85px;text-align:center;padding:12px;
+ cursor:pointer;border-radius:10px;
+ display:inline-block;margin:5px
+}
+.icon:hover{background:#ffffff25}
+.icon span{font-size:35px;display:block}
+#taskbar{
+ position:absolute;bottom:0;width:100%;
+ height:65px;background:#101c30eF;
+ display:flex;align-items:center;
+ justify-content:center;gap:15px;
+ backdrop-filter:blur(15px)
+}
+#taskbar button,.window button{
+ border:0;padding:12px;border-radius:9px;
+ background:#2479ce;color:white;cursor:pointer
+}
+#start{
+ display:none;position:absolute;bottom:75px;
+ left:50%;transform:translateX(-50%);
+ width:min(350px,90%);padding:20px;
+ background:#15243c;border-radius:15px
+}
+#start button{display:block;width:100%;margin:7px 0}
+.window{
+ display:none;position:absolute;top:15%;
+ left:50%;transform:translateX(-50%);
+ width:min(450px,90%);background:#172944;
+ border:1px solid #5b8fca;border-radius:12px;
+ padding:20px;box-shadow:0 10px 40px #0008
+}
+input{padding:12px;width:100%;margin:10px 0}
+</style>
+</head>
+<body>
+
+<div id="desktop">
+ <h2>💻 Virtual PC</h2>
+ <div class="icon" onclick="openApp('Arquivos')">
+  <span>📁</span>Arquivos
+ </div>
+ <div class="icon" onclick="openApp('Navegador')">
+  <span>🌐</span>Navegador
+ </div>
+ <div class="icon" onclick="openApp('Calculadora')">
+  <span>🧮</span>Calculadora
+ </div>
+ <div class="icon" onclick="openApp('Jogos')">
+  <span>🎮</span>Jogos
+ </div>
+ <div class="icon" onclick="openApp('Configurações')">
+  <span>⚙️</span>Configurações
+ </div>
+</div>
+
+<div id="start">
+ <h2>Menu iniciar</h2>
+ <button onclick="openApp('Arquivos')">📁 Arquivos</button>
+ <button onclick="openApp('Navegador')">🌐 Navegador</button>
+ <button onclick="openApp('Calculadora')">🧮 Calculadora</button>
+ <button onclick="openApp('Jogos')">🎮 Jogos</button>
+ <button onclick="openApp('Configurações')">⚙️ Configurações</button>
+</div>
+
+<div id="window" class="window">
+ <h2 id="title"></h2>
+ <div id="content"></div>
+ <button onclick="closeApp()">Fechar</button>
+</div>
+
+<div id="taskbar">
+ <button onclick="toggleStart()">⊞ Iniciar</button>
+ <span>💻 Virtual PC</span>
+ <span id="clock"></span>
+</div>
+
+<script>
+function toggleStart(){
+ let s=document.getElementById('start');
+ s.style.display=s.style.display==='block'?'none':'block';
+}
+function openApp(name){
+ document.getElementById('start').style.display='none';
+ document.getElementById('title').innerText=name;
+ let content=document.getElementById('content');
+
+ if(name==='Arquivos'){
+ content.innerHTML='<p>📁 Meu computador</p><p>📂 Documentos</p><p>📂 Downloads</p>';
+ }
+ if(name==='Navegador'){
+ content.innerHTML='<p>Digite um endereço:</p><input id="url" placeholder="https://example.com"><button onclick="go()">Abrir site</button>';
+ }
+ if(name==='Calculadora'){
+ content.innerHTML='<input id="calc" placeholder="Ex: 10+5"><button onclick="calculate()">Calcular</button><p id="result"></p>';
+ }
+ if(name==='Jogos'){
+ content.innerHTML='<h3>🎮 Jogos</h3><p>Biblioteca de jogos</p><p>Conecte um serviço de Cloud Gaming para jogar.</p><button onclick="window.open(\'https://play.geforcenow.com/\')">GeForce NOW</button>';
+ }
+ if(name==='Configurações'){
+ content.innerHTML='<p>🖥️ Virtual PC</p><p>Sistema: Simulador Web</p><p>Versão: 1.0</p><p>Modo: Desktop</p>';
+ }
+ document.getElementById('window').style.display='block';
+}
+function closeApp(){
+ document.getElementById('window').style.display='none';
+}
+function go(){
+ let url=document.getElementById('url').value;
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+ window.open(url,'_blank');
+}
+function calculate(){
+ try{
+ let value=document.getElementById('calc').value;
+ if(!/^[0-9+\-*/(). %]+$/.test(value))throw Error();
+ document.getElementById('result').innerText='Resultado: '+Function('return ('+value+')')();
+ }catch(e){document.getElementById('result').innerText='Expressão inválida'}
+}
+function updateClock(){
+ document.getElementById('clock').innerText=
+ new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+</body>
+</html>
